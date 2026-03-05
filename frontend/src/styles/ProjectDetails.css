@@ -1,0 +1,201 @@
+.project-page {
+  min-height: 100vh;
+  background: #f9fafb;
+  padding: 24px;
+}
+
+.project-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Header */
+
+.project-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.back-button {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: #e5e7eb;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Loading */
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.loading-text {
+  color: #9ca3af;
+}
+
+/* Empty */
+
+.empty-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #f3f4f6;
+  padding: 48px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  background: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  margin-bottom: 16px;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.empty-text {
+  color: #6b7280;
+}
+
+/* Updates */
+
+.updates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.update-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #f3f4f6;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
+
+.update-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.update-content {
+  display: flex;
+  gap: 16px;
+}
+
+.update-avatar {
+  width: 40px;
+  height: 40px;
+  background: #dbeafe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-text {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.update-body {
+  flex: 1;
+}
+
+.update-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.update-badge {
+  font-size: 12px;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.update-date {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.update-note {
+  color: #374151;
+  margin-bottom: 16px;
+}
+
+.attachment-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.attachment-image {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  max-width: 350px;
+  width: 100%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.attachment-image:hover {
+  opacity: 0.9;
+}
+
+/* Icons */
+
+.icon-small {
+  width: 20px;
+  height: 20px;
+  color: #6b7280;
+}
+
+.icon-large {
+  width: 32px;
+  height: 32px;
+  color: #9ca3af;
+}
+
+.icon-tiny {
+  width: 16px;
+  height: 16px;
+  color: #9ca3af;
+}

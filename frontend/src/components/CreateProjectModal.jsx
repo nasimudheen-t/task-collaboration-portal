@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import toast from "react-hot-toast";
-
+import "../styles/CreateProjectModal.css"
 export default function CreateProjectModal({ refreshProjects }) {
   const [open, setOpen] = useState(false);
 
@@ -79,59 +79,60 @@ export default function CreateProjectModal({ refreshProjects }) {
 
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm"
-      >
+      <button onClick={() => setOpen(true)} className="project-btn">
         + Create Project
       </button>
 
       {open && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl shadow-lg w-full max-w-lg p-6 relative">
+        <div className="project-modal-overlay">
+          <div className="project-modal-card">
             <button
               onClick={() => setOpen(false)}
-              className="absolute right-4 top-3 text-gray-400 hover:text-gray-700"
+              className="project-close-btn"
             >
               ✕
             </button>
 
-            <h2 className="text-xl font-semibold mb-5">Assign New Project</h2>
+            <h2 className="project-modal-title">Assign New Project</h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="text-sm text-gray-600">Project Title</label>
+            <form onSubmit={handleSubmit} className="project-form">
+              <div className="form-group">
+                <label>Project Title</label>
+
                 <input
                   name="title"
                   value={form.title}
                   onChange={handleChange}
                   required
-                  className="w-full border rounded-md px-3 py-2 mt-1"
+                  className="form-input"
                 />
               </div>
 
-              <div>
-                <label className="text-sm text-gray-600">Description</label>
+              <div className="form-group">
+                <label>Description</label>
+
                 <textarea
                   name="description"
                   value={form.description}
                   onChange={handleChange}
-                  required
                   rows="3"
-                  className="w-full border rounded-md px-3 py-2 mt-1"
+                  required
+                  className="form-input"
                 />
               </div>
 
-              <div>
-                <label className="text-sm text-gray-600">Developer</label>
+              <div className="form-group">
+                <label>Developer</label>
+
                 <select
                   name="developer_id"
                   value={form.developer_id}
                   onChange={handleChange}
                   required
-                  className="w-full border rounded-md px-3 py-2 mt-1"
+                  className="form-input"
                 >
                   <option value="">Select Developer</option>
+
                   {developers.map((dev) => (
                     <option key={dev.id} value={dev.id}>
                       {dev.name}
@@ -140,16 +141,18 @@ export default function CreateProjectModal({ refreshProjects }) {
                 </select>
               </div>
 
-              <div>
-                <label className="text-sm text-gray-600">Client</label>
+              <div className="form-group">
+                <label>Client</label>
+
                 <select
                   name="client_id"
                   value={form.client_id}
                   onChange={handleChange}
                   required
-                  className="w-full border rounded-md px-3 py-2 mt-1"
+                  className="form-input"
                 >
                   <option value="">Select Client</option>
+
                   {clients.map((client) => (
                     <option key={client.id} value={client.id}>
                       {client.name}
@@ -158,10 +161,7 @@ export default function CreateProjectModal({ refreshProjects }) {
                 </select>
               </div>
 
-              <button
-                disabled={loading}
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-md"
-              >
+              <button disabled={loading} className="project-submit-btn">
                 {loading ? "Creating..." : "Create Project"}
               </button>
             </form>

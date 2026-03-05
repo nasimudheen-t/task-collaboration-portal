@@ -1,5 +1,6 @@
 import { useState } from "react";
 import API from "../services/api";
+import "../styles/AddProjectNote.css"
 
 export default function AddProjectNote({ projectId, refresh }) {
   const [open, setOpen] = useState(false);
@@ -32,7 +33,6 @@ export default function AddProjectNote({ projectId, refresh }) {
       setOpen(false);
 
       if (refresh) refresh();
-
     } catch (err) {
       console.error("Note upload error:", err);
     } finally {
@@ -42,60 +42,45 @@ export default function AddProjectNote({ projectId, refresh }) {
 
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        className="text-indigo-600 hover:text-indigo-900 text-sm font-medium"
-      >
+      <button onClick={() => setOpen(true)} className="note-btn">
         Add Note
       </button>
 
       {open && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl shadow-lg w-full max-w-md p-6 relative">
-
-            <button
-              onClick={() => setOpen(false)}
-              className="absolute right-4 top-3 text-gray-400 hover:text-gray-700"
-            >
+        <div className="note-modal-overlay">
+          <div className="note-modal-card">
+            <button onClick={() => setOpen(false)} className="note-close-btn">
               ✕
             </button>
 
-            <h2 className="text-lg font-semibold mb-4">
-              Add Project Update
-            </h2>
+            <h2 className="note-title">Add Project Update</h2>
 
-            <form onSubmit={submitNote} className="space-y-4">
+            <form onSubmit={submitNote} className="note-form">
+              <div className="form-group">
+                <label>Note</label>
 
-              <div>
-                <label className="text-sm text-gray-600">Note</label>
                 <textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   required
                   rows="3"
-                  className="w-full border rounded-md px-3 py-2 mt-1"
+                  className="note-input"
                 />
               </div>
 
-              <div>
-                <label className="text-sm text-gray-600">
-                  Attachment (optional)
-                </label>
+              <div className="form-group">
+                <label>Attachment (optional)</label>
 
                 <input
                   type="file"
                   onChange={(e) => setFile(e.target.files[0])}
-                  className="w-full mt-1 text-sm"
+                  className="note-file-input"
                 />
               </div>
 
-              <button
-                disabled={loading}
-                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-md"
-              >
+              <button disabled={loading} className="note-submit-btn">
                 {loading ? "Uploading..." : "Submit Update"}
               </button>
-
             </form>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import API from "../services/api";
 import { toast } from "react-hot-toast";
+import "../styles/CreateUserForm.css";
 
 export default function CreateUserForm({ title, endpoint }) {
   const [open, setOpen] = useState(false);
@@ -45,67 +46,60 @@ export default function CreateUserForm({ title, endpoint }) {
 
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm"
-      >
+      <button onClick={() => setOpen(true)} className="create-btn">
         + {title}
       </button>
 
       {open && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl shadow-lg w-full max-w-md p-6 relative">
-            <button
-              onClick={() => setOpen(false)}
-              className="absolute top-3 right-3 text-gray-400 hover:text-gray-700"
-            >
+        <div className="modal-overlay">
+          <div className="modal-card">
+            <button onClick={() => setOpen(false)} className="modal-close">
               ✕
             </button>
 
-            <h2 className="text-xl font-semibold mb-4">{title}</h2>
+            <h2 className="modal-title">{title}</h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="text-sm text-gray-600">Name</label>
+            <form onSubmit={handleSubmit} className="modal-form">
+              <div className="form-group">
+                <label>Name</label>
+
                 <input
                   type="text"
                   name="name"
                   value={form.name}
                   onChange={handleChange}
                   required
-                  className="w-full border rounded-md px-3 py-2 mt-1 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="input-field"
                 />
               </div>
 
-              <div>
-                <label className="text-sm text-gray-600">Email</label>
+              <div className="form-group">
+                <label>Email</label>
+
                 <input
                   type="email"
                   name="email"
                   value={form.email}
                   onChange={handleChange}
                   required
-                  className="w-full border rounded-md px-3 py-2 mt-1 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="input-field"
                 />
               </div>
 
-              <div>
-                <label className="text-sm text-gray-600">Password</label>
+              <div className="form-group">
+                <label>Password</label>
+
                 <input
                   type="password"
                   name="password"
                   value={form.password}
                   onChange={handleChange}
                   required
-                  className="w-full border rounded-md px-3 py-2 mt-1 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="input-field"
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-md"
-              >
+              <button type="submit" disabled={loading} className="submit-btn">
                 {loading ? "Creating..." : "Create"}
               </button>
             </form>

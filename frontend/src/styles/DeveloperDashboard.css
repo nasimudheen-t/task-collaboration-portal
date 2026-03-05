@@ -1,0 +1,170 @@
+.dashboard-page{
+  min-height:100vh;
+  background:#f9fafb;
+  padding:24px;
+}
+
+/* header */
+
+.dashboard-header{
+  margin-bottom:30px;
+}
+
+.dashboard-header h1{
+  font-size:24px;
+  font-weight:bold;
+  color:#111827;
+}
+
+.dashboard-header p{
+  color:#6b7280;
+  margin-top:4px;
+}
+
+/* stats grid */
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-bottom:30px;
+}
+
+/* filter card */
+
+.filter-card{
+  background:white;
+  border-radius:12px;
+  border:1px solid #f3f4f6;
+  margin-bottom:20px;
+}
+
+.filter-card-inner{
+  padding:16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+/* search */
+
+.search-box{
+  flex:1;
+  position:relative;
+}
+
+.search-box input{
+  width:100%;
+  padding:10px 12px 10px 36px;
+  border-radius:8px;
+  border:1px solid #e5e7eb;
+}
+
+.search-icon{
+  position:absolute;
+  left:10px;
+  top:50%;
+  transform:translateY(-50%);
+  width:20px;
+  color:#9ca3af;
+}
+
+/* select */
+
+.status-filter{
+  width:180px;
+  position:relative;
+}
+
+.status-filter select{
+  width:100%;
+  padding:10px 12px 10px 36px;
+  border-radius:8px;
+  border:1px solid #e5e7eb;
+}
+
+/* table card */
+
+.table-card{
+  background:white;
+  border-radius:12px;
+  border:1px solid #f3f4f6;
+  overflow:hidden;
+}
+
+/* table header */
+
+.table-header{
+  padding:16px 24px;
+  border-bottom:1px solid #f3f4f6;
+  display:flex;
+  justify-content:space-between;
+}
+
+.table-header h2{
+  font-weight:600;
+}
+
+.table-wrapper{
+  overflow-x:auto;
+}
+
+/* table */
+
+.dashboard-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.dashboard-table th{
+  text-align:left;
+  font-size:12px;
+  color:#6b7280;
+  padding:12px 24px;
+  background:#f9fafb;
+}
+
+.dashboard-table td{
+  padding:16px 24px;
+  border-top:1px solid #f3f4f6;
+}
+
+.dashboard-table tr:hover{
+  background:#f9fafb;
+}
+
+/* badges */
+
+.status-badge{
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:500;
+}
+
+/* actions */
+
+.action-buttons{
+  display:flex;
+  gap:8px;
+}
+
+.icon-btn{
+  padding:8px;
+  border-radius:8px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+}
+
+.icon-btn:hover{
+  background:#f3f4f6;
+}
+
+/* loading */
+
+.loading-row{
+  text-align:center;
+  color:#6b7280;
+  padding:30px;
+}

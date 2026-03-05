@@ -16,11 +16,11 @@ export const login = (req, res) => {
 
     const user = result[0];
 
-    // const validPassword = await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, user.password);
 
-    // if (!validPassword) {
-    //   return res.status(401).json({ message: "Invalid password" });
-    // }
+    if (!isMatch) {
+      return res.status(401).json({ message: "Invalid email or password" });
+    }
 
     const token = jwt.sign(
       {

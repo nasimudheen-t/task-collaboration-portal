@@ -1,5 +1,6 @@
 import { useState } from "react";
 import API from "../services/api";
+import "../styles/UpdateProjectStatus.css"
 
 export default function UpdateProjectStatus({
   projectId,
@@ -35,7 +36,7 @@ export default function UpdateProjectStatus({
       value={status}
       onChange={handleChange}
       disabled={loading}
-      className="border border-gray-200 rounded-md px-2 py-1 text-xs bg-white focus:ring-2 focus:ring-indigo-500"
+      className="status-select"
     >
       <option value="pending">Pending</option>
       <option value="in_progress">In Progress</option>

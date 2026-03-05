@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
+import "../styles/ProjectLatestUpdate.css";
 
 export default function ProjectLatestUpdate({ projectId }) {
   const [update, setUpdate] = useState(null);
@@ -23,18 +24,12 @@ export default function ProjectLatestUpdate({ projectId }) {
   if (!update) return <span className="text-xs text-gray-400">No updates</span>;
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="update-container">
       {update.attachment && (
-        <img
-          src={update.attachment}
-          alt="update"
-          className="w-8 h-8 rounded object-cover"
-        />
+        <img src={update.attachment} alt="update" className="update-image" />
       )}
 
-      <span className="text-xs text-gray-600 line-clamp-2 max-w-[120px]">
-        {update.note}
-      </span>
+      <span className="update-note">{update.note}</span>
     </div>
   );
 }

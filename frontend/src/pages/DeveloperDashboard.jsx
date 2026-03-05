@@ -15,6 +15,8 @@ import UpdateProjectStatus from "../components/UpdateProjectStatus";
 import AddProjectNote from "../components/AddProjectNote";
 import { useNavigate } from "react-router-dom";
 import StatCard from "../ui/StatCard";
+import "../styles/DeveloperDashboard.css";
+import Logout from "../components/Logout";
 
 export default function AdminDashboard() {
   const [projects, setProjects] = useState([]);
@@ -52,8 +54,9 @@ export default function AdminDashboard() {
   };
 
   const filteredProjects = projects.filter((project) => {
-    const matchesSearch =
-      project.title?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = project.title
+      ?.toLowerCase()
+      .includes(searchTerm.toLowerCase());
     const matchesStatus =
       statusFilter === "all" || project.status?.toLowerCase() === statusFilter;
     return matchesSearch && matchesStatus;
@@ -61,10 +64,10 @@ export default function AdminDashboard() {
 
   const totalProjects = projects.length;
   const completedProjects = projects.filter(
-    (p) => p.status === "completed"
+    (p) => p.status === "completed",
   ).length;
   const inProgressProjects = projects.filter(
-    (p) => p.status === "in progress"
+    (p) => p.status === "in progress",
   ).length;
   const pendingProjects = projects.filter((p) => p.status === "pending").length;
 
@@ -100,37 +103,38 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-        <p className="text-gray-600 mt-1">Manage and monitor all projects</p>
+    <div className="dashboard-page">
+      <div className="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage and monitor all projects</p>
+        <Logout />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="stats-grid">
         {stats.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
-        <div className="p-4 flex flex-col sm:flex-row gap-4">
-          <div className="flex-1 relative">
-            <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+      <div className="filter-card">
+        <div className="filter-card-inner">
+          <div className="search-box">
+            <MagnifyingGlassIcon className="search-icon" />
+
             <input
               type="text"
               placeholder="Search projects..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
-          <div className="sm:w-48 relative">
-            <FunnelIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <div className="status-filter">
+            <FunnelIcon className="search-icon" />
+
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white"
             >
               <option value="all">All Status</option>
               <option value="pending">Pending</option>
@@ -142,65 +146,65 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
-          <h2 className="font-semibold text-gray-900">All Projects</h2>
-          <span className="text-sm text-gray-600">
+      <div className="table-card">
+        <div className="table-header">
+          <h2>All Projects</h2>
+
+          <span>
             Showing {filteredProjects.length} of {projects.length} projects
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50">
+        <div className="table-wrapper">
+          <table className="dashboard-table">
+            <thead>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Project Details
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th>
+                <th>Project Details</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="3" className="px-6 py-8 text-center text-gray-500">
-                    <ArrowPathIcon className="w-6 h-6 animate-spin mx-auto mb-2" />
+                  <td colSpan="3" className="loading-row">
+                    <ArrowPathIcon className="loading-icon" />
                     Loading projects...
                   </td>
                 </tr>
               ) : filteredProjects.length === 0 ? (
                 <tr>
-                  <td colSpan="3" className="px-6 py-8 text-center text-gray-500">
-                    <FolderIcon className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+                  <td colSpan="3" className="loading-row">
+                    <FolderIcon className="empty-icon" />
                     No projects found
                   </td>
                 </tr>
               ) : (
                 filteredProjects.map((project) => (
-                  <tr key={project.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4">
-                      <div className="font-medium text-gray-900">{project.title}</div>
-                      <div className="text-xs text-gray-500 mt-1">ID: {project.id}</div>
+                  <tr key={project.id}>
+                    <td>
+                      <div className="project-title">{project.title}</div>
+
+                      <div className="project-meta">ID: {project.id}</div>
+
                       {project.client_name && (
-                        <div className="text-xs text-gray-500 mt-1">
+                        <div className="project-meta">
                           Client: {project.client_name}
                         </div>
                       )}
                     </td>
 
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
+                    <td>
+                      <div className="status-container">
                         <span
-                          className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusBadge(project.status)}`}
+                          className={`status-badge ${getStatusBadge(
+                            project.status,
+                          )}`}
                         >
                           {project.status}
                         </span>
+
                         <UpdateProjectStatus
                           projectId={project.id}
                           currentStatus={project.status}
@@ -209,13 +213,13 @@ export default function AdminDashboard() {
                       </div>
                     </td>
 
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
+                    <td>
+                      <div className="action-buttons">
                         <button
                           onClick={() => navigate(`/project/${project.id}`)}
-                          className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                          className="icon-btn"
                         >
-                          <EyeIcon className="w-5 h-5" />
+                          <EyeIcon className="action-icon" />
                         </button>
 
                         <AddProjectNote
@@ -223,8 +227,8 @@ export default function AdminDashboard() {
                           refresh={() => window.location.reload()}
                         />
 
-                        <button className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
-                          <EllipsisHorizontalIcon className="w-5 h-5" />
+                        <button className="icon-btn">
+                          <EllipsisHorizontalIcon className="action-icon" />
                         </button>
                       </div>
                     </td>
@@ -232,7 +236,6 @@ export default function AdminDashboard() {
                 ))
               )}
             </tbody>
-
           </table>
         </div>
       </div>
